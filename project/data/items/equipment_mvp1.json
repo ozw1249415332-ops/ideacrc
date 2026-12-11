@@ -1,0 +1,139 @@
+{
+  "version": "1.2",
+  "items": {
+    "spear_hongying": {
+      "display_name": "红缨亮银枪",
+      "slot_type": "weapon",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_spear_hongying.png",
+      "description": "白蜡杆配亮银枪头与红缨，刺挑灵动迅疾，破体极佳。",
+      "accent_color": "#a83228",
+      "atk_bonus": 9,
+      "speed_bonus": 4,
+      "guard_damage_bonus": 14
+    },
+    "spear_longdan": {
+      "display_name": "龙胆亮银枪",
+      "slot_type": "weapon",
+      "rarity": "epic",
+      "icon_path": "res://assets/ui/icons/icon_spear_longdan.png",
+      "description": "传世名枪，枪出如龙，大幅强化攻击、破体与挑飞撞击威力。",
+      "accent_color": "#2b5b6c",
+      "atk_bonus": 14,
+      "speed_bonus": 6,
+      "guard_damage_bonus": 20,
+      "collision_damage_bonus": 8
+    },
+    "sword_qingyun": {
+      "display_name": "青云铁剑",
+      "slot_type": "weapon",
+      "rarity": "common",
+      "icon_path": "res://assets/ui/icons/icon_sword_hanguang.png",
+      "description": "青云门制式精钢长剑，剑身轻盈，出手利落。",
+      "accent_color": "#4f6573",
+      "atk_bonus": 6,
+      "guard_damage_bonus": 6
+    },
+    "sword_hanguang": {
+      "display_name": "寒光软剑",
+      "slot_type": "weapon",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_sword_hanguang.png",
+      "description": "以寒铁百炼而成的软剑，挥刺极快，专攻敌方护体破绽。",
+      "accent_color": "#2b5b6c",
+      "atk_bonus": 11,
+      "speed_bonus": 8,
+      "guard_damage_bonus": 10
+    },
+    "gauntlet_xuantie": {
+      "display_name": "玄铁重拳套",
+      "slot_type": "weapon",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_ring_baishan.png",
+      "description": "沉重无比的玄铁拳甲，砸墙碎石威力倍增，兼能格挡招架。",
+      "accent_color": "#8f7347",
+      "atk_bonus": 10,
+      "def_bonus": 4,
+      "guard_damage_bonus": 16,
+      "object_damage_multiplier": 0.25
+    },
+    "robe_qingshan": {
+      "display_name": "青云道袍",
+      "slot_type": "armor",
+      "rarity": "common",
+      "icon_path": "res://assets/ui/icons/icon_cloak_yexing.png",
+      "description": "内衬柔韧藤丝的门派道袍，兼顾防护与身法灵动。",
+      "accent_color": "#486b5c",
+      "max_hp_bonus": 20,
+      "def_bonus": 4,
+      "max_guard_bonus": 15
+    },
+    "armor_suozi": {
+      "display_name": "玄钢锁子甲",
+      "slot_type": "armor",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_armor_suozi.png",
+      "description": "细密玄钢环编织而成的重甲，护体极厚，但略微拖累身法速度。",
+      "accent_color": "#55606b",
+      "max_hp_bonus": 42,
+      "def_bonus": 9,
+      "max_guard_bonus": 32,
+      "speed_bonus": -4
+    },
+    "cloak_yexing": {
+      "display_name": "夜行轻裘",
+      "slot_type": "armor",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_cloak_yexing.png",
+      "description": "暗阁巧匠缝制的轻身软裘，行进无声，大幅提升抢先与机动。",
+      "accent_color": "#5e4c6b",
+      "max_hp_bonus": 15,
+      "def_bonus": 3,
+      "speed_bonus": 10,
+      "move_range_bonus": 1
+    },
+    "boots_tayun": {
+      "display_name": "踏云轻功履",
+      "slot_type": "accessory",
+      "rarity": "epic",
+      "icon_path": "res://assets/ui/icons/icon_boots_tayun.png",
+      "description": "靴底暗藏轻身灵纹，令寻常武者也能提气纵跃、翻越高墙。",
+      "accent_color": "#2b6b64",
+      "move_range_bonus": 1,
+      "max_jump_up_bonus": 1,
+      "grant_vault_obstacles": true,
+      "min_vault_height": 2
+    },
+    "jade_huxin": {
+      "display_name": "温润护心玉",
+      "slot_type": "accessory",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_jade_huxin.png",
+      "description": "昆仑暖玉雕琢的贴身佩玉，护住心脉并稳固周身护体真气。",
+      "accent_color": "#3d7a5a",
+      "max_hp_bonus": 25,
+      "max_guard_bonus": 25,
+      "def_bonus": 3
+    },
+    "ring_baishan": {
+      "display_name": "镇岳铁扳指",
+      "slot_type": "accessory",
+      "rarity": "rare",
+      "icon_path": "res://assets/ui/icons/icon_ring_baishan.png",
+      "description": "北岳霸门传下的铁扳指，令掌力撞击山石与敌躯时更具崩摧之势。",
+      "accent_color": "#8f5934",
+      "atk_bonus": 5,
+      "collision_damage_bonus": 12,
+      "object_damage_multiplier": 0.25
+    }
+  },
+  "initial_party_backpack": [
+    "spear_longdan",
+    "sword_hanguang",
+    "armor_suozi",
+    "cloak_yexing",
+    "boots_tayun",
+    "jade_huxin",
+    "ring_baishan"
+  ]
+}

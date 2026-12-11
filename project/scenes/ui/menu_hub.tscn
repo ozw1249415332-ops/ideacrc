@@ -1,0 +1,1662 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/ui/menu_hub.gd" id="1_menu_hub"]
+[ext_resource type="Theme" path="res://assets/ui/wuxia_theme.tres" id="2_wuxia_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSerifCJKsc-SemiBold.otf" id="3_serif_bold"]
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/menu_pavilion_bg.jpg" id="4_pavilion_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/portrait_frame_wood_iron.png" id="5_ornate_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/equip_slot_frame.png" id="6_slot_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/top_nav_plaque_wide.png" id="7_top_plaque"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/section_ribbon_wide.png" id="8_sec_ribbon"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_scroll_day.png" id="9_panel_day"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/roster_scroll_day_tall.png" id="10_roster_day"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/detail_plaque_day.png" id="11_detail_day"]
+[ext_resource type="Texture2D" path="res://assets/ui/bars/vital_bar_track.png" id="12_bar_track"]
+[ext_resource type="Texture2D" path="res://assets/ui/bars/vital_fill_hp_aligned.png" id="13_bar_hp"]
+[ext_resource type="Texture2D" path="res://assets/ui/bars/vital_fill_guard_aligned.png" id="14_bar_guard"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_walnut.png" id="15_btn_walnut"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_cinnabar.png" id="16_btn_cinnabar"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_walnut"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("15_btn_walnut")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_walnut_hover"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("15_btn_walnut")
+modulate_color = Color(1.18, 1.12, 1.0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_cinnabar"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("16_btn_cinnabar")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_cinnabar_hover"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("16_btn_cinnabar")
+modulate_color = Color(1.16, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_cinnabar_disabled"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("16_btn_cinnabar")
+modulate_color = Color(0.55, 0.52, 0.50, 0.65)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_side_panel"]
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 22.0
+content_margin_bottom = 20.0
+bg_color = Color(0.968, 0.942, 0.892, 0.86)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.56, 0.42, 0.25, 0.45)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait_clip"]
+bg_color = Color(0.96, 0.94, 0.90, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seal"]
+bg_color = Color(0.66, 0.19, 0.16, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.88, 0.73, 0.48, 0.60)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_inner"]
+bg_color = Color(0.978, 0.958, 0.916, 0.86)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bio_quote"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.52, 0.42, 0.28, 0.10)
+border_width_left = 3
+border_color = Color(0.68, 0.24, 0.19, 0.75)
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="World3D" id="World3D_portrait_stage"]
+
+[sub_resource type="Environment" id="Environment_portrait_stage"]
+background_mode = 1
+background_color = Color(0.955, 0.94, 0.905, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.96, 0.94, 0.90, 1)
+ambient_light_energy = 0.88
+
+[sub_resource type="Gradient" id="Gradient_mote_alpha"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.98, 0.91, 0.78, 0, 0.98, 0.91, 0.78, 0.38, 0.92, 0.78, 0.56, 0.26, 0.92, 0.78, 0.56, 0)
+
+[node name="MenuHub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_wuxia_theme")
+script = ExtResource("1_menu_hub")
+
+[node name="PaperBase" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.12, 0.10, 1)
+
+[node name="OptionalPaperBackdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_pavilion_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AmbientMotes" type="CPUParticles2D" parent="."]
+position = Vector2(960, 520)
+amount = 20
+lifetime = 9.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(880, 440)
+direction = Vector2(-0.55, 0.25)
+spread = 38.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_mote_alpha")
+
+[node name="SafeFrameMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 86
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 86
+theme_override_constants/margin_bottom = 76
+
+[node name="RootVBox" type="VBoxContainer" parent="SafeFrameMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopHeaderPanel" type="Control" parent="SafeFrameMargin/RootVBox"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="TopPlaqueTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/TopHeaderPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_top_plaque")
+expand_mode = 1
+
+[node name="TopBarMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/TopHeaderPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 8
+
+[node name="TopBar" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="BrandMark" type="Label" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.78, 0.50, 0.98)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 18
+text = "江湖录"
+
+[node name="TabCharBtn" type="Button" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "角 色"
+
+[node name="TabInnerBtn" type="Button" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "内 功"
+
+[node name="TabQuestBtn" type="Button" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "任 务"
+
+[node name="TabMapBtn" type="Button" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "地 图"
+
+[node name="Spacer" type="Control" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DayNightBtn" type="Button" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+custom_minimum_size = Vector2(114, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.95, 0.90, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.92, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_walnut")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_walnut_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_walnut_hover")
+text = "自动 · 夜景"
+
+[node name="CloseBtn" type="Button" parent="SafeFrameMargin/RootVBox/TopHeaderPanel/TopBarMargin/TopBar"]
+custom_minimum_size = Vector2(134, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.94, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_cinnabar")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_cinnabar_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_cinnabar_hover")
+text = "返回战场 Esc"
+
+[node name="BodyMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="PageStack" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin"]
+layout_mode = 2
+
+[node name="CharacterPage" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="RosterRailPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage"]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+
+[node name="RosterBgTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/RosterRailPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_roster_day")
+expand_mode = 1
+
+[node name="RosterContentMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/RosterRailPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 46
+theme_override_constants/margin_top = 86
+theme_override_constants/margin_right = 46
+theme_override_constants/margin_bottom = 78
+
+[node name="RosterVBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/RosterRailPanel/RosterContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RosterTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/RosterRailPanel/RosterContentMargin/RosterVBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 14
+text = "同行侠客"
+horizontal_alignment = 1
+
+[node name="RosterScroll" type="ScrollContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/RosterRailPanel/RosterContentMargin/RosterVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RosterList" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/RosterRailPanel/RosterContentMargin/RosterVBox/RosterScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="PortraitAndEquipCol" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.96
+theme_override_constants/separation = 10
+
+[node name="PortraitTopArea" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PortraitAspect" type="AspectRatioContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 0.717
+
+[node name="PortraitStage" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect"]
+layout_mode = 2
+
+[node name="ClippedPortraitWindow" type="Panel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage"]
+clip_children = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.036
+anchor_top = 0.025
+anchor_right = 0.964
+anchor_bottom = 0.975
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait_clip")
+
+[node name="PortraitTexture" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow/PreviewViewportContainer"]
+own_world_3d = true
+world_3d = SubResource("World3D_portrait_stage")
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(480, 660)
+render_target_update_mode = 4
+
+[node name="StageRoot" type="Node3D" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow/PreviewViewportContainer/SubViewport"]
+
+[node name="StageEnv" type="WorldEnvironment" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow/PreviewViewportContainer/SubViewport/StageRoot"]
+environment = SubResource("Environment_portrait_stage")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow/PreviewViewportContainer/SubViewport/StageRoot"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 2, 3, 2)
+light_energy = 1.15
+
+[node name="StageCamera" type="Camera3D" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow/PreviewViewportContainer/SubViewport/StageRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.12, 2.5)
+fov = 38.0
+
+[node name="ModelPivot" type="Node3D" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage/ClippedPortraitWindow/PreviewViewportContainer/SubViewport/StageRoot"]
+
+[node name="OrnateFrameOverlay" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea/PortraitAspect/PortraitStage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ornate_frame")
+expand_mode = 1
+
+[node name="TogglePortraitModeBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/PortraitTopArea"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 36.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.95, 0.90, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.92, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_walnut")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_walnut_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_walnut_hover")
+text = "切换 3D"
+
+[node name="EquippedRow" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WeaponSlotPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InnerFill" type="Panel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_inner")
+
+[node name="WeaponSlotBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="SlotContentMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="SlotTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "兵 刃"
+horizontal_alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WeaponIconBox" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin/VBox/IconCenter"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin/VBox/IconCenter/WeaponIconBox"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeaponGlyph" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin/VBox/IconCenter/WeaponIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "兵"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WeaponName" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 12
+text = "空置"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="SlotFrame" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/WeaponSlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_slot_frame")
+expand_mode = 1
+
+[node name="ArmorSlotPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InnerFill" type="Panel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_inner")
+
+[node name="ArmorSlotBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="SlotContentMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="SlotTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "护 甲"
+horizontal_alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ArmorIconBox" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin/VBox/IconCenter"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ArmorIcon" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin/VBox/IconCenter/ArmorIconBox"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArmorGlyph" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin/VBox/IconCenter/ArmorIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "甲"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArmorName" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 12
+text = "空置"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="SlotFrame" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/ArmorSlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_slot_frame")
+expand_mode = 1
+
+[node name="AccessorySlotPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InnerFill" type="Panel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_inner")
+
+[node name="AccessorySlotBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="SlotContentMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="SlotTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "饰 品"
+horizontal_alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AccessoryIconBox" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin/VBox/IconCenter"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AccessoryIcon" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin/VBox/IconCenter/AccessoryIconBox"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AccessoryGlyph" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin/VBox/IconCenter/AccessoryIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "饰"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AccessoryName" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel/SlotContentMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 12
+text = "空置"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="SlotFrame" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/PortraitAndEquipCol/EquippedRow/AccessorySlotPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_slot_frame")
+expand_mode = 1
+
+[node name="StatsPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.94
+
+[node name="StatsBgTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_panel_day")
+expand_mode = 1
+
+[node name="StatsContentMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 38
+
+[node name="StatsCol" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IdentityHeader" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SealBadge" type="PanelContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/IdentityHeader"]
+custom_minimum_size = Vector2(36, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_seal")
+
+[node name="SealLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/IdentityHeader/SealBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 14
+text = "灵
+犀"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IdentityVBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/IdentityHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/IdentityHeader/IdentityVBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 27
+text = "赵灵犀"
+
+[node name="TitleRealmLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/IdentityHeader/IdentityVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "灵犀红缨枪侠  ·  登堂入室"
+
+[node name="VitalsBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HpRow" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HpTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox/HpRow"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "气血"
+
+[node name="HpBar" type="TextureProgressBar" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox/HpRow"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 130.0
+value = 130.0
+nine_patch_stretch = true
+texture_under = ExtResource("12_bar_track")
+texture_progress = ExtResource("13_bar_hp")
+
+[node name="HpValueLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox/HpRow"]
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "130 / 130"
+horizontal_alignment = 2
+
+[node name="GuardRow" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GuardTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox/GuardRow"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "护体"
+
+[node name="GuardBar" type="TextureProgressBar" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox/GuardRow"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 115.0
+value = 115.0
+nine_patch_stretch = true
+texture_under = ExtResource("12_bar_track")
+texture_progress = ExtResource("14_bar_guard")
+
+[node name="GuardValueLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/VitalsBox/GuardRow"]
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "115 / 115"
+horizontal_alignment = 2
+
+[node name="StatsScroll" type="ScrollContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LeftScrollVBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 9
+
+[node name="AttrHeaderBanner" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="RibbonTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/AttrHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_sec_ribbon")
+expand_mode = 1
+
+[node name="AttrSectionTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/AttrHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.76, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 14
+text = "基 础 属 性"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AttrGrid" type="GridContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="InnerHeaderBanner" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="RibbonTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/InnerHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_sec_ribbon")
+expand_mode = 1
+
+[node name="InnerSectionTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/InnerHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.76, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 14
+text = "运 转 心 法"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InnerSummaryLabel" type="RichTextLabel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/line_separation = 3
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = ""
+fit_content = true
+scroll_active = false
+
+[node name="InnerSlotsBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="SkillsHeaderBanner" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="RibbonTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/SkillsHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_sec_ribbon")
+expand_mode = 1
+
+[node name="SkillsSectionTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/SkillsHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.76, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 14
+text = "出 战 外 功"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillsList" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="BioHeaderBanner" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="RibbonTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/BioHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_sec_ribbon")
+expand_mode = 1
+
+[node name="BioSectionTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/BioHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.76, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 14
+text = "人 物 传 略"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BioQuoteBox" type="PanelContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bio_quote")
+
+[node name="BioLabel" type="RichTextLabel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/StatsPanel/StatsContentMargin/StatsCol/StatsScroll/LeftScrollVBox/BioQuoteBox"]
+layout_mode = 2
+theme_override_constants/line_separation = 4
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = ""
+fit_content = true
+scroll_active = false
+
+[node name="BackpackPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.06
+
+[node name="BackpackBgTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_panel_day")
+expand_mode = 1
+
+[node name="BackpackContentMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 36
+
+[node name="BackpackCol" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BagHeaderBanner" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="RibbonTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/BagHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_sec_ribbon")
+expand_mode = 1
+
+[node name="BackpackTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/BagHeaderBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.76, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 15
+text = "行 囊 背 包"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FilterBar" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="FilterAllBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/FilterBar"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "全 部"
+
+[node name="FilterWeaponBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/FilterBar"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "兵 刃"
+
+[node name="FilterArmorBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/FilterBar"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "护 甲"
+
+[node name="FilterAccBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/FilterBar"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+text = "饰 品"
+
+[node name="BackpackScroll" type="ScrollContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BackpackGrid" type="GridContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/BackpackScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 7
+
+[node name="DetailPanel" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol"]
+visible = false
+custom_minimum_size = Vector2(0, 212)
+layout_mode = 2
+
+[node name="DetailBgTex" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_detail_day")
+expand_mode = 1
+
+[node name="DetailInnerMargin" type="MarginContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 30
+
+[node name="HBox" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DetailIconBox" type="Control" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox"]
+custom_minimum_size = Vector2(62, 58)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="InnerFill" type="Panel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox/DetailIconBox"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.06
+anchor_right = 0.94
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_inner")
+
+[node name="DetailIcon" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox/DetailIconBox"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.12
+anchor_right = 0.88
+anchor_bottom = 0.88
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DetailGlyph" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox/DetailIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "器"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DetailSlotFrame" type="TextureRect" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox/DetailIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_slot_frame")
+expand_mode = 1
+
+[node name="VBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="DetailTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 15
+text = "悬停或点击装备查看详情"
+
+[node name="DetailBody" type="RichTextLabel" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_separation = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "移至行囊方格或已佩装备即可预览属性与对比，双击行囊物品快速佩戴。"
+fit_content = false
+
+[node name="EquipActionBtn" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/CharacterPage/BackpackPanel/BackpackContentMargin/BackpackCol/DetailPanel/DetailInnerMargin/HBox"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.98, 0.95, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 0.99, 0.95, 1)
+theme_override_colors/font_disabled_color = Color(0.82, 0.78, 0.72, 0.75)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_cinnabar")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_cinnabar_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_cinnabar_hover")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_btn_cinnabar_disabled")
+text = "佩 戴"
+
+[node name="InnerArtsPage" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="LeftPanel" type="PanelContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_side_panel")
+
+[node name="LeftCol" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="UnitRow" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UnitLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/UnitRow"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+text = "选择侠客："
+
+[node name="UnitSelectOption" type="OptionButton" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/UnitRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainRow" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/MainRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.19, 0.16, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+text = "★ 主位："
+
+[node name="MainSlotOption" type="OptionButton" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Sub1Row" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Sub1Label" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/Sub1Row"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+text = "● 辅位一："
+
+[node name="Sub1SlotOption" type="OptionButton" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/Sub1Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SwapSub1Button" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/Sub1Row"]
+layout_mode = 2
+text = "主↔辅一"
+
+[node name="Sub2Row" type="HBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Sub2Label" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/Sub2Row"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+text = "● 辅位二："
+
+[node name="Sub2SlotOption" type="OptionButton" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/Sub2Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SwapSub2Button" type="Button" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol/Sub2Row"]
+layout_mode = 2
+text = "主↔辅二"
+
+[node name="HSep" type="HSeparator" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol"]
+layout_mode = 2
+
+[node name="UnitInnerStatsLabel" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/LeftPanel/LeftCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+text = ""
+autowrap_mode = 3
+
+[node name="RightPanel" type="PanelContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_side_panel")
+
+[node name="RightCol" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CatalogTitle" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/RightPanel/RightCol"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 19
+text = "◆ 内功心法总览（主 / 辅位对照）"
+
+[node name="CatalogScroll" type="ScrollContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/RightPanel/RightCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CatalogList" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/InnerArtsPage/RightPanel/RightCol/CatalogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="QuestsPage" type="PanelContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_side_panel")
+
+[node name="VBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/QuestsPage"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="QuestHeader" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/QuestsPage/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 24
+text = "◆ 江湖传书 · 任务日志"
+
+[node name="QuestBody" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/QuestsPage/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.25, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "【主线 · 进行中】青云石阶演武试炼
+· 击败暗阁刺客「影鸦」与「玄冥长老」，演练高低差、轻功登墙越障、场景破坏与 1 主 2 辅内功体系。
+
+【支线 · 待接入】
+· 后续将在此接入主线剧情节点、江湖自由探索支线与多结局路线抉择记录。"
+autowrap_mode = 3
+
+[node name="MapPage" type="PanelContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_side_panel")
+
+[node name="VBox" type="VBoxContainer" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/MapPage"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="MapHeader" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/MapPage/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 24
+text = "◆ 九州舆图 · 节点概览"
+
+[node name="MapBody" type="Label" parent="SafeFrameMargin/RootVBox/BodyMargin/PageStack/MapPage/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.25, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "★ 当前所在：青云石阶演武场（10×10 立体六边形测试战场）
+
+【后续规划节点】
+· 青云山门（24×24 大型阶梯山道攻防图）
+· 寒江渡口（客栈遭遇战与江湖传闻触发点）
+· 落雁古城（多楼层屋脊飞檐走壁大战场）"
+autowrap_mode = 3
+
+[node name="PopupDismissCatcher" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="ItemDetailPopup" type="Control" parent="."]
+visible = false
+z_index = 30
+custom_minimum_size = Vector2(360, 260)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 360.0
+offset_bottom = 260.0
+
+[node name="PopupShadow" type="Panel" parent="ItemDetailPopup"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.03
+anchor_right = 0.99
+anchor_bottom = 1.01
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PopupBgTex" type="TextureRect" parent="ItemDetailPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_panel_day")
+expand_mode = 1
+
+[node name="PopupMargin" type="MarginContainer" parent="ItemDetailPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="ItemDetailPopup/PopupMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="ItemDetailPopup/PopupMargin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PopupIconBox" type="Control" parent="ItemDetailPopup/PopupMargin/VBox/TopRow"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="InnerFill" type="Panel" parent="ItemDetailPopup/PopupMargin/VBox/TopRow/PopupIconBox"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.06
+anchor_right = 0.94
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_inner")
+
+[node name="PopupIcon" type="TextureRect" parent="ItemDetailPopup/PopupMargin/VBox/TopRow/PopupIconBox"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.12
+anchor_right = 0.88
+anchor_bottom = 0.88
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PopupGlyph" type="Label" parent="ItemDetailPopup/PopupMargin/VBox/TopRow/PopupIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 20
+text = "器"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotFrame" type="TextureRect" parent="ItemDetailPopup/PopupMargin/VBox/TopRow/PopupIconBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_slot_frame")
+expand_mode = 1
+
+[node name="TitleCol" type="VBoxContainer" parent="ItemDetailPopup/PopupMargin/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="PopupTitle" type="Label" parent="ItemDetailPopup/PopupMargin/VBox/TopRow/TitleCol"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 16
+text = "器物名称"
+
+[node name="PopupSub" type="Label" parent="ItemDetailPopup/PopupMargin/VBox/TopRow/TitleCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "兵刃 · 绝品"
+
+[node name="PopupSep" type="HSeparator" parent="ItemDetailPopup/PopupMargin/VBox"]
+layout_mode = 2
+
+[node name="PopupBody" type="RichTextLabel" parent="ItemDetailPopup/PopupMargin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_separation = 3
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = ""
+fit_content = true
+scroll_active = false
+
+[node name="ActionRow" type="HBoxContainer" parent="ItemDetailPopup/PopupMargin/VBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="PopupHintLabel" type="Label" parent="ItemDetailPopup/PopupMargin/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "单击锁定 · 双击速佩"
+
+[node name="PopupCloseBtn" type="Button" parent="ItemDetailPopup/PopupMargin/VBox/ActionRow"]
+custom_minimum_size = Vector2(72, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.90, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.92, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_walnut")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_walnut_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_walnut_hover")
+text = "关 闭"
+
+[node name="PopupUseBtn" type="Button" parent="ItemDetailPopup/PopupMargin/VBox/ActionRow"]
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 0.99, 0.95, 1)
+theme_override_colors/font_disabled_color = Color(0.82, 0.78, 0.72, 0.75)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_cinnabar")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_cinnabar_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_cinnabar_hover")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_btn_cinnabar_disabled")
+text = "使 用"

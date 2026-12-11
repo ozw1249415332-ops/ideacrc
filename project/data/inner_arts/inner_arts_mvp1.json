@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "inner_arts": {
+    "qingyun_tiyun": {
+      "display_name": "青云梯云纵",
+      "icon_path": "res://assets/ui/icons/icon_ia_qingyun.png",
+      "school": "青云门 · 轻功身法",
+      "tagline": "迅疾灵动，游击穿插",
+      "description": "青云门镇派轻功心法，提升身法速度与机动；置于主位时更可借势腾挪，出招后仍有余力脱离战场。",
+      "unlock_tier": 1,
+      "prerequisites": [],
+      "theme_color": "#45b7e8",
+      "sub_effects": {
+        "speed_bonus": 10,
+        "move_range_bonus": 1,
+        "summary": "速度 +10，移动力 +1"
+      },
+      "main_effects": {
+        "speed_bonus": 22,
+        "move_range_bonus": 2,
+        "max_jump_up_bonus": 1,
+        "grant_vault_obstacles": true,
+        "min_vault_height": 3,
+        "post_attack_move_refund": 2,
+        "exclusive_name": "踏雪无痕",
+        "exclusive_description": "解锁高阶轻功越障（可越 H3），且每次出招后返还 2 点移动力（打完可继续游击走位！）",
+        "summary": "速度 +22，移动力 +2，攀爬上限 +1，解锁 H3 轻功越障；专属【踏雪无痕】出招后返还 2 移动力"
+      }
+    },
+    "jiuyang_shengong": {
+      "display_name": "九阳护体功",
+      "icon_path": "res://assets/ui/icons/icon_ia_jiuyang.png",
+      "school": "昆仑古脉 · 刚阳护体",
+      "tagline": "真气沛然，不动如山",
+      "description": "至刚至阳的护体神功，大幅拔高气血与护体架势；置于主位时真气生生不息，正面迎敌稳若泰山。",
+      "unlock_tier": 2,
+      "prerequisites": ["qingyun_tiyun"],
+      "theme_color": "#e8a845",
+      "sub_effects": {
+        "max_hp_bonus": 20,
+        "def_bonus": 5,
+        "max_guard_bonus": 25,
+        "summary": "气血上限 +20，防御 +5，护体上限 +25"
+      },
+      "main_effects": {
+        "max_hp_bonus": 45,
+        "def_bonus": 10,
+        "max_guard_bonus": 55,
+        "turn_start_hp_regen": 12,
+        "turn_start_guard_regen": 25,
+        "front_damage_reduction": 0.15,
+        "exclusive_name": "烈阳真气",
+        "exclusive_description": "每回合开始自动回复 12 气血与 25 护体，且正面招架时额外减伤 15%",
+        "summary": "气血上限 +45，防御 +10，护体上限 +55；专属【烈阳真气】回合初自愈 +12气血/+25护体，正面额外减伤 15%"
+      }
+    },
+    "dugu_pojian": {
+      "display_name": "独孤破锋诀",
+      "icon_path": "res://assets/ui/icons/icon_ia_dugu.png",
+      "school": "剑冢遗脉 · 凌厉破防",
+      "tagline": "料敌机先，专攻破绽",
+      "description": "追求极致破绽打击的凌厉剑意心法；置于主位时侧背突袭威力暴增，破防压制敌方行动条。",
+      "unlock_tier": 1,
+      "prerequisites": [],
+      "theme_color": "#e85d5d",
+      "sub_effects": {
+        "atk_bonus": 6,
+        "guard_damage_bonus": 12,
+        "summary": "攻击 +6，全招式护体削减 +12"
+      },
+      "main_effects": {
+        "atk_bonus": 14,
+        "guard_damage_bonus": 25,
+        "flank_back_damage_bonus": 0.25,
+        "extra_break_ct_delay": 15.0,
+        "exclusive_name": "剑意破空",
+        "exclusive_description": "侧击与背击伤害倍率额外 +25%，触发破防时敌方 CTB 行动延迟额外 +15",
+        "summary": "攻击 +14，破体 +25；专属【剑意破空】侧/背击倍率 +25%，破防 CT 延迟额外 +15"
+      }
+    },
+    "baishan_zhenqi": {
+      "display_name": "霸山震岳劲",
+      "icon_path": "res://assets/ui/icons/icon_ia_baishan.png",
+      "school": "北岳霸门 · 刚猛震岳",
+      "tagline": "开碑裂石，震飞千钧",
+      "description": "刚猛无俦的震荡内劲，强化撞墙碰撞与破坏场景物件威力；置于主位时拳掌皆带击退暗劲。",
+      "unlock_tier": 2,
+      "prerequisites": ["jiuyang_shengong"],
+      "theme_color": "#b97a45",
+      "sub_effects": {
+        "atk_bonus": 5,
+        "collision_damage_bonus": 10,
+        "object_damage_multiplier": 0.25,
+        "summary": "攻击 +5，撞墙/撞人伤害 +10，破坏物件与石墙伤害 +25%"
+      },
+      "main_effects": {
+        "atk_bonus": 10,
+        "collision_damage_bonus": 20,
+        "object_damage_multiplier": 0.60,
+        "extra_displacement_distance": 1,
+        "basic_attack_knockback": 1,
+        "exclusive_name": "撼山巨力",
+        "exclusive_description": "所有击退/拉拽招式距离 +1 格，普通外功攻击也附带 1 格击退效果，拆墙破物伤害 +60%",
+        "summary": "攻击 +10，碰撞伤 +20，拆景伤 +60%；专属【撼山巨力】位移距离 +1 格且普攻附带 1 格击退"
+      }
+    }
+  }
+}

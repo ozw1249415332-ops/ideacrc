@@ -1,0 +1,15 @@
+# Godot 4 generated cache & local exports
+project/.godot/
+project/export_presets.cfg
+project/*.translation
+
+# Local engine binaries inside tools/
+tools/godot_4.7.2/*.exe
+tools/godot_4.7.2/*.pck
+tools/godot_4.7.2/*.dll
+
+# OS / Editor temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

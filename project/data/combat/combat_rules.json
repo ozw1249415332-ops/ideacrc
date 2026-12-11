@@ -1,0 +1,66 @@
+{
+  "version": "1.1",
+  "movement": {
+    "climb_costs": {
+      "1": 1,
+      "2": 2,
+      "3": 3
+    },
+    "vault_costs_by_height_diff": {
+      "0": 2,
+      "1": 2,
+      "2": 2,
+      "3": 3
+    },
+    "high_wall_vault_threshold": 3
+  },
+  "facing": {
+    "front": {
+      "display_name": "正面招架",
+      "damage_multiplier": 0.78,
+      "guard_damage": 18,
+      "color": "#c8d4e0"
+    },
+    "flank": {
+      "display_name": "侧击破防",
+      "damage_multiplier": 1.22,
+      "guard_damage": 48,
+      "color": "#f4b942"
+    },
+    "back": {
+      "display_name": "背击要害",
+      "damage_multiplier": 1.55,
+      "guard_damage": 82,
+      "color": "#ff5247"
+    }
+  },
+  "guard_break": {
+    "bonus_damage_multiplier": 1.25,
+    "ct_delay": 28.0,
+    "reset_guard_after_break": true
+  },
+  "elevation": {
+    "high_ground_bonus_per_level": 0.12,
+    "max_high_ground_bonus": 0.36,
+    "low_ground_penalty_per_level": 0.10,
+    "max_low_ground_penalty": 0.25
+  },
+  "damage": {
+    "defense_mitigation_factor": 0.45,
+    "min_damage": 4
+  },
+  "displacement": {
+    "wall_collision_damage": 24,
+    "wall_collision_guard_damage": 35,
+    "wall_collision_stun_turns": 1,
+    "unit_collision_damage": 18,
+    "unit_collision_guard_damage": 25,
+    "unit_collision_stun_turns": 1,
+    "steep_ledge_collision_height": 2,
+    "fall_min_height_diff": 2,
+    "fall_damage_per_level": 16,
+    "cliff_base_fall_damage": 45,
+    "cliff_height_bonus_per_level": 8,
+    "cliff_survive_stun_turns": 1
+  }
+}

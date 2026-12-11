@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("KaiTi", "STKaiti", "FangSong", "SimSun", "Microsoft YaHei")
+subpixel_positioning = 1

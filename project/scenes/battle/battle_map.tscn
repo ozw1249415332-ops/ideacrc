@@ -1,0 +1,103 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/scene/battle_map_scene.gd" id="1_battle_scene"]
+[ext_resource type="Script" path="res://scripts/battle/map/hex_grid_renderer.gd" id="2_hex_renderer"]
+[ext_resource type="Script" path="res://scripts/battle/camera/tactical_camera.gd" id="3_tactical_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_hub.tscn" id="4_menu_hub"]
+[ext_resource type="Script" path="res://scripts/battle/ui/battle_hud.gd" id="5_battle_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_forest"]
+sky_top_color = Color(0.42, 0.62, 0.78, 1)
+sky_horizon_color = Color(0.82, 0.86, 0.78, 1)
+ground_bottom_color = Color(0.20, 0.28, 0.20, 1)
+ground_horizon_color = Color(0.62, 0.70, 0.58, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="Sky_forest"]
+sky_material = SubResource("ProceduralSkyMaterial_forest")
+
+[sub_resource type="Environment" id="Environment_wuxia"]
+background_mode = 2
+sky = SubResource("Sky_forest")
+ambient_light_source = 3
+ambient_light_color = Color(0.86, 0.90, 0.82, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.55
+tonemap_mode = 3
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.78, 0.84, 0.76, 1)
+fog_sun_scatter = 0.25
+fog_density = 0.012
+fog_aerial_perspective = 0.35
+adjustment_enabled = true
+adjustment_saturation = 1.08
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(220, 220)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.26, 0.36, 0.22, 1)
+roughness = 0.98
+
+[node name="BattleMapScene" type="Node3D"]
+script = ExtResource("1_battle_scene")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wuxia")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, 0.439385, -0.469006, 0, 0.729727, 0.683738, 0.642788, -0.523774, 0.558979, -12, 19, 12)
+light_color = Color(1, 0.94, 0.80, 1)
+light_energy = 1.55
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_blur = 1.4
+directional_shadow_max_distance = 60.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.766044, -0.321394, 0.55667, 0, 0.866025, 0.5, -0.642788, 0.383022, -0.663414, 10, 10, -10)
+light_color = Color(0.66, 0.82, 0.88, 1)
+light_energy = 0.35
+
+[node name="GroundPlane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -1.75, 7)
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_ground")
+
+[node name="HexGridRenderer" type="Node3D" parent="."]
+script = ExtResource("2_hex_renderer")
+
+[node name="UnitsRoot" type="Node3D" parent="."]
+
+[node name="FXRoot" type="Node3D" parent="."]
+
+[node name="TacticalCamera" type="Node3D" parent="."]
+script = ExtResource("3_tactical_cam")
+
+[node name="PitchPivot" type="Node3D" parent="TacticalCamera"]
+
+[node name="Camera3D" type="Camera3D" parent="TacticalCamera/PitchPivot"]
+fov = 38.0
+near = 0.1
+far = 200.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="BattleHUD" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_battle_hud")
+
+[node name="MenuHub" parent="HUD" instance=ExtResource("4_menu_hub")]
