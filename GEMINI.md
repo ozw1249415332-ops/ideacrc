@@ -111,3 +111,16 @@ D:\megame\
 - [x] **Step 3**：六向朝向选择 + 基础攻击 + 正面 / 侧击 / 背击破防判定与伤害飘字。
 - [x] **Step 4**：击退掌法与拉拽招式 + 撞墙碰撞 / 眩晕 + 高台坠落伤害。
 - [x] **Step 5**：1 主 2 辅内功切换演示（4 门测试内功，验证主位与辅位效果差异）。
+
+## 七、2.5D 手绘纵向长卷探索模式（`explore_scroll.tscn`）
+
+- **数据层（`project/scripts/core/explore/scroll_map_data.gd`）**：
+  - `ScrollMapData`（继承 `RefCounted`，零场景节点依赖）解析 `project/data/maps/scroll_maps.json` 中的纵向长卷配置（`design_size`、`walk_polygons`、`water_polygons`、`occluders`、`lanterns`、`portals`、`encounters`）。
+  - 所有几何坐标采用归一化 `[0.0, 1.0]` 存储，提供 `is_point_walkable`、`slide_move` 与 `find_triggered_portal` 等纯数学判定方法。
+- **2D 着色器（`project/assets/shaders/`）**：
+  - `scroll_water_2d.gdshader`：在溪流多边形上叠加微幅正弦波纹与碧/暖白流光细纹，保留手绘厚涂笔触。
+  - `tilt_shift_dof_2d.gdshader`：基于 `hint_screen_texture` 对屏幕顶部约 11% 与底部约 9% 做柔和移轴景深模糊，中间主视野保持锐利，支持 HUD 一键开关。
+- **表现与交互层（`project/scenes/explore/explore_scroll.tscn` + `project/scripts/explore/scroll_explore_scene.gd` + `scroll_actor_2d.gd`）**：
+  - **多层与原生 Y-Sort 遮挡**：`MapSprite` 底图 → `WaterRoot` 动态溪水 → `YSortRoot`（`y_sort_enabled = true`：前景屋檐/桥栏/古松 `Polygon2D` 切片以 `threshold_y` 定位并复用原图 `texture_offset`，与四向手绘角色队伍和遇敌 NPC 自然遮挡）→ `AtmosphereRoot`（灯笼加法呼吸光晕 + 落叶 `CPUParticles2D`）。
+  - **操作与联动**：`WASD`/方向键八向移动、`Shift` 轻功疾行、鼠标左键点击可行走区移动（金色涟漪提示）、同伴按足迹队列平滑跟随、山门传送门 0.35s 水墨淡入淡出无缝切图、`Tab` 切换领队、`C`/`I` 呼出全屏 `MenuHub`、`F` 遇敌切入 `battle_map.tscn`。
+  - 原有 3D 探索场景 `project/scenes/explore/explore_forest.tscn` 完整保留，当前默认主场景为 `res://scenes/explore/explore_scroll.tscn`。
